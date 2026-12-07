@@ -33,14 +33,14 @@ Version 0.0.10 (in progress). Latest tag: `v0.0.9`. What changed: [CHANGELOG.md]
 
 ## Part of FreeSynergy
 
-Files is meant to be the shelf the other programs put things on. In the plan it also feeds the gallery, video and music views and streaming. FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>. Start with the [manifesto](https://freesynergy.github.io/fs-documentation/manifesto/) if you want to know why we do this.
+Files is meant to be the shelf the other programs put things on. In the plan it also feeds the gallery, video and music views and streaming. FreeSynergy is a family of programs that are free for everyone, forever, and that keep your data yours. The documentation, the manifesto and the overall plan live in [fs-documentation](https://github.com/FreeSynergy-Net/fs-documentation); the reading version is at <https://freesynergy.github.io/fs-documentation/>. Start with the [manifesto](https://freesynergy.github.io/fs-documentation/manifesto/) if you want to know why we do this.
 
 
 ## For developers
 
 - Workspace crates: `fs-files-core` (core, no GUI), `fs-files-server` (contract over a Unix socket).
-- The contract is `files.capnp` in [fs-interfaces](https://github.com/FreeSynergy/fs-interfaces) (draft, provisional). Files owns it.
-- What we know about a file is an object in [fs-objects](https://github.com/FreeSynergy/fs-objects) (the object store).
+- The contract is `files.capnp` in [fs-interfaces](https://github.com/FreeSynergy-Net/fs-kernel-interfaces) (draft, provisional). Files owns it.
+- What we know about a file is an object in [fs-objects](https://github.com/FreeSynergy-Net/fs-kernel-objects) (the object store).
 - Build and test: `cargo build --workspace` and `cargo test --workspace`. The live S3 tests are ignored by default.
 - Design and the full state table: [DESIGN.md](DESIGN.md).
 - Licence: MIT OR Apache-2.0.
