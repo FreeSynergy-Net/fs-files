@@ -25,7 +25,7 @@ No upload, no search, no S3 storage, no sharing, no previews, no move to another
 
 ## What moved
 
-Version 0.0.11 removed the old Rust code (core, server, window, types; 243 files). Nothing is lost: the state before is commit
+Version 0.0.12 removed the old Rust code (core, server, window, types; 243 files). Nothing is lost: the state before is commit
 `3750f2f` (the head of `main` before this change; it stays in the Git history; `v0.0.9` is the last release of the code). The old window, the local socket server and the library crates are not available from this package any more. The function lives on in the lib `fs-lib-storage-local` and the module `fs-module-files`.
 
 ## Licence and rules

@@ -3,7 +3,7 @@
 What is left to complete THIS repo (English; public). Slice 1 is a window over the real folder; the module is `fs-module-files`.
 
 - [ ] 14.12. `fs-module-files` is not in the blueprint catalog yet (`fs-tool-release` `crates/fs-blueprint/catalog/fs.toml`, module `files`, tags), so `fs-blueprint check` says `module-unknown{name=files}` until that row exists; a step of the owner of fs-tool-release. The module needs a tag first (its release waits for the storage contract, see its CHECKLIST).
-- [ ] 14.12. `[contract] id` in `scaffold.toml` is the placeholder `0x0000000000000000`: the program contract id of `files` is not assigned yet (fs-groups has a real one); take it from the owner of the contract ids.
+- [x] 14.12. `[contract] id` in `scaffold.toml` is the placeholder `0x0000000000000000`: the program contract id of `files` is not assigned yet (fs-groups has a real one); take it from the owner of the contract ids. Done 14.12.2026: name-derived placeholder (sha256 of `net.freesynergy.Files`, first 8 bytes, top bit set), like fs-recipes.
 - [ ] 14.12. The block `breadcrumb` has no form and no slot in the block contract (`accepts = []`): the host must draw it from the scope of the page; until then the place `block:files/path` shows `host-error-block-not-built`. Find the owner (fs-kernel-forms / fs-components) and decide.
 - [ ] 14.12. Entering a folder is described as an `activate` action on `files.list`; check that the host opens the scope the answer names (`folder?id=...`) instead of showing a result line.
 - [ ] 14.12. Texts: the `[[message]]` rows use program-local names (`files-*`); no shared common text set (`common.new` ...) exists (see fs-tasks CHECKLIST, text objects). Fold them when it exists.

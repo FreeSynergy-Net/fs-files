@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.0.11
+## 0.0.12
 
 ### English
 
@@ -18,7 +18,7 @@
 - Aus diesem Paket nicht mehr verfügbar: das alte Fenster, der lokale Socket-Server und die Bibliotheks-Crates. Keine Datenmigration: die Dateien liegen in einem gewöhnlichen Ordner (`~/FreeSynergy/Files`).
 - Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
 
-## 0.0.11 (legacy code line, never tagged; replaced by the entry above)
+## 0.0.11 (legacy code line, tagged v0.0.11 with the old Rust code)
 
 ### English
 
