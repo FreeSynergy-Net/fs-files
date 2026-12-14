@@ -1,0 +1,356 @@
+# DRAFT (14.12.2026, workflow module-check, step build; AI help: Claude Sonnet 5.5). The ONE files frontend, a file manager: the entries of one folder
+# (name, type, size, date) in a grid, a breadcrumb above it, a toolbar; the trash is a VIEW. Shaped after fs-groups `forms/groups.toml` (schema 4).
+# Module files 0.0.1 (catalog/forms.json: form rows@1.0.0 over the type Entry; commands.json: files.list, files.get, files.folder.create, files.rename,
+# files.move, files.trash, files.restore, files.delete). Scopes of the module: `root`, `trash`, `folder?id=...` (the answer of `files.list` names the scope to open).
+# Command words and labels come from the module (no label here for a command). The columns are the fields of the module form: kind, size, modified, type (name is the row label).
+# Not bound in slice 1 (the module serves them, a frontend needs a folder picker or a file-manager gesture first): files.move, files.delete (for good). No upload, search, S3, preview.
+# Open on the host: the block `breadcrumb` (contract: parts only, no form) and a drill-in by `files.list` on activate are described here as the module answers them; see CHECKLIST.md.
+# Nothing of an entry is kept in this package.
+schema = 4
+kind = "frontend"
+id = "files-manager"
+extends = "net.freesynergy.Files"
+exec = "fs-forms-run"
+title = "files-manager-title"
+style = "default"
+
+[[requires]]
+elem = "requires:1"
+contract = "files@>=0.0.1, <0.1.0"
+
+[[source]]
+elem = "source:1"
+n = 1
+contract = "files@>=0.0.1, <0.1.0"
+type = "Entry"
+scope = "root"
+
+[[source]]
+elem = "source:2"
+n = 2
+contract = "files@>=0.0.1, <0.1.0"
+type = "Entry"
+scope = "trash"
+
+[[menu]]
+elem = "menu:program"
+kind = "standard-program"
+
+[[menu]]
+elem = "menu:file"
+kind = "menu"
+label = "files-menu-file"
+
+[[menu.entries]]
+elem = "menu:file.folder"
+kind = "command"
+source = 1
+command = "files.folder.create"
+key = "ctrl+shift+n"
+
+[[menu.entries]]
+elem = "menu:file.rename"
+kind = "command"
+source = 1
+command = "files.rename"
+on = "selected"
+key = "f2"
+
+[[menu.entries]]
+elem = "menu:file.trash"
+kind = "command"
+source = 1
+command = "files.trash"
+on = "selected"
+key = "delete"
+
+[[menu.entries]]
+elem = "menu:file.restore"
+kind = "command"
+source = 2
+command = "files.restore"
+on = "selected"
+
+[[menu]]
+elem = "menu:view"
+kind = "menu"
+label = "files-menu-view"
+
+[[menu.entries]]
+elem = "menu:view.files"
+kind = "view"
+label = "files-view-files"
+view = "files"
+key = "alt+1"
+
+[[menu.entries]]
+elem = "menu:view.trash"
+kind = "view"
+label = "files-view-trash"
+view = "trash"
+key = "alt+2"
+
+[[menu]]
+elem = "menu:help"
+kind = "standard-help"
+
+[[page]]
+elem = "page:files"
+page = "files"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:files/toolbar"
+at = "toolbar"
+block = "toolbar"
+source = 1
+
+[[page.place]]
+elem = "frame:files/column"
+at = "main"
+frame = "split"
+set = { axis = "column", sizes = "8 92" }
+
+[[page.place.place]]
+elem = "block:files/path"
+at = "pane"
+block = "breadcrumb"
+source = 1
+
+[[page.place.place]]
+elem = "block:files/list"
+at = "pane"
+block = "grid"
+source = 1
+set = { columns = "kind size modified type" }
+
+[[page.place]]
+elem = "block:files/empty"
+at = "empty"
+block = "empty-state"
+title = "files-empty-title"
+text = "files-empty-text"
+
+[[page.place]]
+elem = "block:files/partial"
+at = "partial"
+block = "partial-notice"
+
+[[page]]
+elem = "page:trash"
+page = "trash"
+frame = "workbench"
+navigation = "list-detail"
+
+[[page.place]]
+elem = "block:trash/toolbar"
+at = "toolbar"
+block = "toolbar"
+source = 2
+
+[[page.place]]
+elem = "block:trash/main"
+at = "main"
+block = "grid"
+source = 2
+set = { columns = "kind size modified type" }
+
+[[page.place]]
+elem = "block:trash/empty"
+at = "empty"
+block = "empty-state"
+title = "files-trash-empty-title"
+text = "files-trash-empty-text"
+
+[[page.place]]
+elem = "block:trash/partial"
+at = "partial"
+block = "partial-notice"
+
+# Enter a folder: activating a row asks the module `files.list`; its answer is the scope to open (folder?id=...). The same on a breadcrumb step.
+[[action]]
+elem = "action:open"
+at = "block:files/list"
+trigger = "activate"
+source = 1
+command = "files.list"
+
+[[action]]
+elem = "action:path.open"
+at = "block:files/path"
+trigger = "activate"
+source = 1
+command = "files.list"
+
+[[action]]
+elem = "action:toolbar.folder"
+at = "block:files/toolbar"
+trigger = "menu"
+source = 1
+command = "files.folder.create"
+
+[[action]]
+elem = "action:toolbar.rename"
+at = "block:files/toolbar"
+trigger = "menu"
+source = 1
+command = "files.rename"
+
+[[action]]
+elem = "action:toolbar.trash"
+at = "block:files/toolbar"
+trigger = "menu"
+source = 1
+command = "files.trash"
+
+[[action]]
+elem = "action:rename"
+at = "block:files/list"
+trigger = "menu"
+source = 1
+command = "files.rename"
+
+[[action]]
+elem = "action:trash"
+at = "block:files/list"
+trigger = "menu"
+source = 1
+command = "files.trash"
+
+[[action]]
+elem = "action:create-first"
+at = "block:files/empty"
+trigger = "activate"
+source = 1
+command = "files.folder.create"
+
+[[action]]
+elem = "action:toolbar.restore"
+at = "block:trash/toolbar"
+trigger = "menu"
+source = 2
+command = "files.restore"
+
+[[action]]
+elem = "action:restore"
+at = "block:trash/main"
+trigger = "menu"
+source = 2
+command = "files.restore"
+
+[[view]]
+elem = "view:files"
+view = "files"
+
+[[view]]
+elem = "view:trash"
+view = "trash"
+
+[[message]]
+elem = "message:files-manager-title/de"
+key = "files-manager-title"
+lang = "de"
+text = "FreeSynergy Dateien"
+
+[[message]]
+elem = "message:files-manager-title/en"
+key = "files-manager-title"
+lang = "en"
+text = "FreeSynergy Files"
+
+[[message]]
+elem = "message:files-menu-file/de"
+key = "files-menu-file"
+lang = "de"
+text = "Datei"
+
+[[message]]
+elem = "message:files-menu-file/en"
+key = "files-menu-file"
+lang = "en"
+text = "File"
+
+[[message]]
+elem = "message:files-menu-view/de"
+key = "files-menu-view"
+lang = "de"
+text = "Ansicht"
+
+[[message]]
+elem = "message:files-menu-view/en"
+key = "files-menu-view"
+lang = "en"
+text = "View"
+
+[[message]]
+elem = "message:files-view-files/de"
+key = "files-view-files"
+lang = "de"
+text = "Meine Dateien"
+
+[[message]]
+elem = "message:files-view-files/en"
+key = "files-view-files"
+lang = "en"
+text = "My files"
+
+[[message]]
+elem = "message:files-view-trash/de"
+key = "files-view-trash"
+lang = "de"
+text = "Papierkorb"
+
+[[message]]
+elem = "message:files-view-trash/en"
+key = "files-view-trash"
+lang = "en"
+text = "Trash"
+
+[[message]]
+elem = "message:files-empty-title/de"
+key = "files-empty-title"
+lang = "de"
+text = "Dieser Ordner ist leer"
+
+[[message]]
+elem = "message:files-empty-title/en"
+key = "files-empty-title"
+lang = "en"
+text = "This folder is empty"
+
+[[message]]
+elem = "message:files-empty-text/de"
+key = "files-empty-text"
+lang = "de"
+text = "Lege einen Ordner an, oder lege Dateien von außen in deinen FreeSynergy-Ordner: sie erscheinen hier."
+
+[[message]]
+elem = "message:files-empty-text/en"
+key = "files-empty-text"
+lang = "en"
+text = "Make a folder, or put files into your FreeSynergy folder from outside: they appear here."
+
+[[message]]
+elem = "message:files-trash-empty-title/de"
+key = "files-trash-empty-title"
+lang = "de"
+text = "Der Papierkorb ist leer"
+
+[[message]]
+elem = "message:files-trash-empty-title/en"
+key = "files-trash-empty-title"
+lang = "en"
+text = "The trash is empty"
+
+[[message]]
+elem = "message:files-trash-empty-text/de"
+key = "files-trash-empty-text"
+lang = "de"
+text = "Was du in den Papierkorb legst, wartet hier, bis du es zurückholst."
+
+[[message]]
+elem = "message:files-trash-empty-text/en"
+key = "files-trash-empty-text"
+lang = "en"
+text = "Things you move to the trash wait here until you restore them."

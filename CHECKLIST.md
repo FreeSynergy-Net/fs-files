@@ -1,0 +1,16 @@
+# Open work – fs-files
+
+What is left to complete THIS repo (English; public). Slice 1 is a window over the real folder; the module is `fs-module-files`.
+
+- [ ] 14.12. `fs-module-files` is not in the blueprint catalog yet (`fs-tool-release` `crates/fs-blueprint/catalog/fs.toml`, module `files`, tags), so `fs-blueprint check` says `module-unknown{name=files}` until that row exists; a step of the owner of fs-tool-release. The module needs a tag first (its release waits for the storage contract, see its CHECKLIST).
+- [ ] 14.12. `[contract] id` in `scaffold.toml` is the placeholder `0x0000000000000000`: the program contract id of `files` is not assigned yet (fs-groups has a real one); take it from the owner of the contract ids.
+- [ ] 14.12. The block `breadcrumb` has no form and no slot in the block contract (`accepts = []`): the host must draw it from the scope of the page; until then the place `block:files/path` shows `host-error-block-not-built`. Find the owner (fs-kernel-forms / fs-components) and decide.
+- [ ] 14.12. Entering a folder is described as an `activate` action on `files.list`; check that the host opens the scope the answer names (`folder?id=...`) instead of showing a result line.
+- [ ] 14.12. Texts: the `[[message]]` rows use program-local names (`files-*`); no shared common text set (`common.new` ...) exists (see fs-tasks CHECKLIST, text objects). Fold them when it exists.
+- [ ] 14.12. Icon names: the program sets none (the host takes them from the command); add the freedesktop names (`folder`, `folder-new`, `edit-delete`, `document-open`, `edit-undo` for restore) once the forms schema has a place for an icon name.
+- [ ] 14.12. Move to another folder (`files.move`) is served by the module but not bound: it needs a folder picker (the parameter is a folder id).
+- [ ] 14.12. Delete for good (`files.delete`, only for what is in the trash) is served but not bound; bind it in the trash view with a confirm once wanted.
+- [ ] 14.12. Not in slice 1, to be built in the module and lib first: upload and resumable uploads, search, sorting by type, S3 storage, rescan as a command, sensitive-file marks, sharing, previews, sidebar of pinned folders, grid face.
+- [ ] 14.12. Windows: the package job of the generated `windows.yml` runs in CI only; not tried by hand.
+
+Prepared with the help of an AI assistant (Claude).

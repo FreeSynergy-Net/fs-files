@@ -1,6 +1,24 @@
 # Changelog
 
-## 0.0.11 (in progress)
+## 0.0.11
+
+### English
+
+- fs-files holds no code any more; it is a data package (like fs-groups). Removed from the working tree: `crates/` (fs-files-core, fs-files-server, fs-files-app, fs-files-types, fs-files; 243 Rust files), `Cargo.toml`, `Cargo.lock`, `clippy.toml`, `.cargo/`, the typing-test workflow and its scripts, the empty placeholder folders and `DESIGN.md` (it described the removed crates). The state before is commit `3750f2f` (the head of `main`; it stays in the Git history, tag `v0.0.9` is the last release of the code).
+- Where the old function lives now: the local folder backend with real names, ids and the trash moved into the lib storage-local (`fs-lib-storage-local`); listing, folders, rename, move, trash, restore and delete are the commands of the module files (`fs-module-files`: `files.list`, `files.get`, `files.folder.create`, `files.rename`, `files.move`, `files.trash`, `files.restore`, `files.delete`). Not moved yet (open cards in `CHECKLIST.md`): upload and resumable uploads, search, S3, rescan as a command, sensitive-file marks, the sidebar and the grid face.
+- Frontend `files-manager` (`forms/files.toml`): the entries of the folder (name, type, size, date), a breadcrumb, a toolbar, the menus File and View, the view Trash. Bound: enter a folder, new folder, rename, move to trash, restore. No upload, search, S3 or preview in this slice.
+- Not available from this package any more: the old window, the local socket server and the library crates. No data migration: the files lie in an ordinary folder (`~/FreeSynergy/Files`).
+- Written with AI help (Claude Sonnet 5.5).
+
+### Deutsch
+
+- fs-files enthält keinen Code mehr; es ist ein Datenpaket (wie fs-groups). Aus dem Arbeitsbaum entfernt: `crates/` (fs-files-core, fs-files-server, fs-files-app, fs-files-types, fs-files; 243 Rust-Dateien), `Cargo.toml`, `Cargo.lock`, `clippy.toml`, `.cargo/`, der Typing-Test-Workflow samt Skripten, die leeren Platzhalterordner und `DESIGN.md` (sie beschrieb die entfernten Crates). Der Stand davor ist der Commit `3750f2f` (Kopf von `main`; er bleibt in der Git-Historie, Tag `v0.0.9` ist die letzte Fassung des Codes).
+- Wo die alte Funktion jetzt liegt: der lokale Ordner-Speicher mit echten Namen, Ids und Papierkorb ist in die Lib storage-local (`fs-lib-storage-local`) gezogen; Auflisten, Ordner, Umbenennen, Verschieben, Papierkorb, Zurückholen und Löschen sind die Befehle des Moduls files (`fs-module-files`). Noch nicht umgezogen (offene Karten in `CHECKLIST.md`): Hochladen und fortsetzbare Uploads, Suche, S3, Rescan als Befehl, Markierung sensibler Dateien, Seitenleiste und Rasteransicht.
+- Frontend `files-manager` (`forms/files.toml`): die Einträge des Ordners (Name, Art, Größe, Datum), eine Pfadleiste, eine Werkzeugleiste, die Menüs Datei und Ansicht, die Ansicht Papierkorb. Angebunden: Ordner öffnen, neuer Ordner, umbenennen, in den Papierkorb legen, zurückholen. Kein Hochladen, keine Suche, kein S3, keine Vorschau in dieser Stufe.
+- Aus diesem Paket nicht mehr verfügbar: das alte Fenster, der lokale Socket-Server und die Bibliotheks-Crates. Keine Datenmigration: die Dateien liegen in einem gewöhnlichen Ordner (`~/FreeSynergy/Files`).
+- Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
+## 0.0.11 (legacy code line, never tagged; replaced by the entry above)
 
 ### English
 

@@ -1,3 +1,5 @@
+# Release of the data package fs-files on a version tag (fs-tool-release caller, pinned): ONE noarch RPM `fs-files` (kind data, built from scaffold.toml).
+# No binary, no Cargo package: the program is data (forms/, styles/) plus the modules named in scaffold.toml.
 name: release
 on:
   push: { tags: ["v*"] }
@@ -9,16 +11,13 @@ permissions:
   packages: write
 jobs:
   release:
-    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@d4eb70c626d126e06057d2fd66dd697a3b1e840e
+    uses: FreeSynergy-Net/fs-tool-release/.github/workflows/release.yml@e701f1c18eb55c68d5448cda6a2c41e3fbd703da
     with:
-      binaries: fs-files
-      cargo-package: fs-files
+      kind: data
       name: fs-files
-      kind: app
-      app-id: net.freesynergy.Files
+      binaries: ""
       macos: false
-      windows-targets: "x86_64"   # the disk parts (names, durability, moves) and the process parts have a Windows implementation; the gate runs on windows-2022
-      windows-formats: "zip,exe"
+      windows-targets: "x86_64"
     secrets:
       GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
       GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
