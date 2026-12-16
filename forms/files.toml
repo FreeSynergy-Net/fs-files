@@ -354,3 +354,51 @@ elem = "message:files-trash-empty-text/en"
 key = "files-trash-empty-text"
 lang = "en"
 text = "Things you move to the trash wait here until you restore them."
+
+[[message]]
+elem = "message:files-folder-create/de"
+key = "files-folder-create"
+lang = "de"
+text = "Neuer Ordner"
+
+[[message]]
+elem = "message:files-folder-create/en"
+key = "files-folder-create"
+lang = "en"
+text = "New folder"
+
+[[message]]
+elem = "message:files-rename/de"
+key = "files-rename"
+lang = "de"
+text = "Umbenennen"
+
+[[message]]
+elem = "message:files-rename/en"
+key = "files-rename"
+lang = "en"
+text = "Rename"
+
+[[message]]
+elem = "message:files-trash/de"
+key = "files-trash"
+lang = "de"
+text = "In den Papierkorb"
+
+[[message]]
+elem = "message:files-trash/en"
+key = "files-trash"
+lang = "en"
+text = "Move to the trash"
+
+[[message]]
+elem = "message:files-restore/de"
+key = "files-restore"
+lang = "de"
+text = "Wiederherstellen"
+
+[[message]]
+elem = "message:files-restore/en"
+key = "files-restore"
+lang = "en"
+text = "Restore"
