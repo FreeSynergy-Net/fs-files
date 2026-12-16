@@ -13,4 +13,6 @@ What is left to complete THIS repo (English; public). Slice 1 is a window over t
 - [ ] 14.12. Not in slice 1, to be built in the module and lib first: upload and resumable uploads, search, sorting by type, S3 storage, rescan as a command, sensitive-file marks, sharing, previews, sidebar of pinned folders, grid face.
 - [ ] 14.12. Windows: the package job of the generated `windows.yml` runs in CI only; not tried by hand.
 
+- [ ] 16.12. INTERIM: the toolbar [[message]] copies (files-folder-create, files-rename, files-trash, files-restore, as in this repo) exist only because the host asks the dashed key first; when the host asks the module's own text key `files.cmd.<name>` (or modules ship the dashed key) these [[message]] copies are deleted in the same go. Owner: forms host (C2, fs-kernel-forms crates/fs-forms-run/src/word_key.rs) + module owners.
+
 Prepared with the help of an AI assistant (Claude).
