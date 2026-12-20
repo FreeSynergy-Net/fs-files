@@ -1,5 +1,25 @@
 # Changelog
 
+## 0.0.13
+
+### English
+
+Working version, only lightly tested, may change.
+
+- Raises the module floor of the module files from 0.1.0 to 0.2.0 (`fs-module-files` v0.2.0: `files.list` on a living folder row lists that folder; a file is refused with its own sentence). The description of the window is not changed, so entering a folder still does not work in the released window: it needs a starter and a frontend that send the row (open card in `CHECKLIST.md`).
+- The tooling pin of the callers and the generated files moves to fs-tool-release `7c8d7706`; the generated files are regenerated with it. Nothing else changes in the package: still one noarch RPM and a Windows MSI, no deb, AppImage, Arch or tar package (a data package gets no deb yet; this is a card at fs-tool-release).
+- Not tried by hand: the new floor was only checked by `fs-blueprint check --drift`, not in a running window.
+- Written with AI help (Claude Sonnet 5.5).
+
+### Deutsch
+
+Arbeitsfassung, nur leicht getestet, kann sich ändern.
+
+- Hebt die Untergrenze des Moduls files von 0.1.0 auf 0.2.0 (`fs-module-files` v0.2.0: `files.list` auf einer lebenden Ordnerzeile listet diesen Ordner; eine Datei wird mit einem eigenen Satz abgelehnt). Die Beschreibung des Fensters ist unverändert, Ordner öffnen funktioniert im veröffentlichten Fenster also weiterhin nicht: dafür braucht es einen Starter und ein Frontend, die die Zeile senden (offene Karte in `CHECKLIST.md`).
+- Die Werkzeug-Festlegung der Aufrufer und der erzeugten Dateien wechselt auf fs-tool-release `7c8d7706`; die erzeugten Dateien sind damit neu erzeugt. Sonst ändert sich nichts: weiterhin ein noarch-RPM und ein Windows-MSI, kein deb-, AppImage-, Arch- oder tar-Paket (ein Datenpaket bekommt noch kein deb; das ist eine Karte bei fs-tool-release).
+- Nicht von Hand probiert: die neue Untergrenze wurde nur mit `fs-blueprint check --drift` geprüft, nicht in einem laufenden Fenster.
+- Mit KI-Hilfe geschrieben (Claude Sonnet 5.5).
+
 ## 0.0.12
 
 ### English
