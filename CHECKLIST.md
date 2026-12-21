@@ -60,3 +60,10 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Texts: the message rows use program-local names (files-*) · Fold them into the shared common text set when it exists.
 - [ ] 21.12. Toolbar copies (files-folder-create, files-rename, files-trash, files-restore) exist only because the host asks the dashed key first · Delete them when the host asks the module text key files.cmd.<name>; owner: forms host.
 - [ ] 21.12. Windows package job of the generated windows.yml is run in CI only, not tried by hand
+- [ ] 21.12. CHANGELOG correction for picture mode · Land the CHANGELOG correction together with the folder-opening change.
+- [ ] 21.12. Empty fs-files after the file manager workbench is removed · Empty fs-files when the big file manager workbench in fs-components (about 6900 lines) is removed, but only after a new picture exists.
+- [ ] 21.12. Files module cards from review · Add a permit profile for read-only seats; FilesRules::new should fail closed (deny all) instead of panicking on embedded data; names dropped and sort by type refused, keep.
+- [ ] 21.12. Files program first-slice acceptance · Acceptance of the files program slice (folder list, breadcrumb, new folder, rename, trash, restore) is pending.
+- [ ] 21.12. Files program startable demo · The startable demo branch needs a picture in the demo folder. (started)
+- [ ] 21.12. Folder cannot be entered in fs-files · Double-click empties the list and sends no command, Enter only selects; the open trigger is not wired in forms. Needed: a forms open-gesture branch, a starter open-scope writer, and the files.list record plus files.toml open trigger; files.list must take the call's record as folder (module-files 0.1.1); then forms 0.13.0 opens the scope. (started)
+- [ ] 21.12. Program description for fs-files · Forms rows, breadcrumb, menu, texts, icon names, packaging.
