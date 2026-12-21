@@ -12,7 +12,7 @@ starter_min = "0.9.0"
 capability = "files"
 categories = ["Utility", "FileManager"]
 summary = { en = "Your files and folders", de = "Deine Dateien und Ordner" }
-description = { en = "See the files and folders of your FreeSynergy folder: make a folder, rename, move to the trash and restore.", de = "Die Dateien und Ordner deines FreeSynergy-Ordners ansehen: Ordner anlegen, umbenennen, in den Papierkorb legen und zurückholen." }
+description = { en = "See the files and folders of your FreeSynergy folder (`~/FreeSynergy/Files`) with name, type, size and date. You can make a folder, rename, move to the trash and restore; files you put into the folder from outside appear by themselves. Opening a subfolder does not work yet, and there is no upload, search or sharing.", de = "Sieh die Dateien und Ordner deines FreeSynergy-Ordners (`~/FreeSynergy/Files`) mit Name, Art, Größe und Datum. Du kannst einen Ordner anlegen, umbenennen, in den Papierkorb legen und zurückholen; Dateien, die du von außen in den Ordner legst, erscheinen von selbst. Einen Unterordner zu öffnen geht noch nicht, ebenso wenig Hochladen, Suchen oder Teilen." }
 
 # PLACEHOLDER id: `fs-blueprint check` requires a contract id. No `files.capnp` exists BY DESIGN (the module serves forms, there is no Cap'n Proto contract); the program provides none. The id is the sha256 of `net.freesynergy.Files` (first 8 bytes, top bit set), a name-derived value that stands for no schema file.
 [contract]
