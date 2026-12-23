@@ -60,3 +60,21 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Texts: the message rows use program-local names (files-*) · Fold them into the shared common text set when it exists.
 - [ ] 21.12. Toolbar copies (files-folder-create, files-rename, files-trash, files-restore) exist only because the host asks the dashed key first · Delete them when the host asks the module text key files.cmd.<name>; owner: forms host.
 - [ ] 21.12. Windows package job of the generated windows.yml is run in CI only, not tried by hand
+
+## Cards from the old central list (audit 23.12.2026; triage by the owner)
+
+### Capture (08.12.)
+- [ ] Land the fs-files CHANGELOG correction from branch unreviewed/changelog-picture-mode with the next fs-files change.
+
+### Converting every program (blueprint and forms, no own code)
+- [ ] Convert the files program to blueprint plus forms, with no own code, as part of the rule for every program.
+
+### Later / parked (9)
+- [ ] TS-5c: Put the fs-files S3 config on Secret<T> with an fs-identity token, so the S3 access survives restarts (TS-5c).
+- [ ] Fix the fs-files S3 backend losing its access on restart; the access is not stored today, so fix it through TS-5c.
+- [ ] Stop fs-files-server opening objects.db without a KeyProvider (program.rs:86); do it together with vault stage 2.
+- [ ] VG-6: VG-6: Encrypt files blobs and their versions with the section key.
+
+### Scaffold and blueprint (2)
+- [ ] Switch fs-files `file.tag` (`file_later.rs:35`) to the module tag with no own list, once the module tag exists.
+- [ ] Replace the files program's dependency on blinc-app-fix and blinc-layout-fix with a version that does not need them (later).
