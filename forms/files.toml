@@ -3,7 +3,7 @@
 # Module files 0.0.1 (catalog/forms.json: form rows@1.0.0 over the type Entry; commands.json: files.list, files.get, files.folder.create, files.rename,
 # files.move, files.trash, files.restore, files.delete). Scopes of the module: `root`, `trash`, `folder?id=...` (the answer of `files.list` names the scope to open).
 # Command words and labels come from the module (no label here for a command). The columns are the fields of the module form: kind, size, modified, type (name is the row label).
-# Not bound in slice 1 (the module serves them, a frontend needs a folder picker or a file-manager gesture first): files.move, files.delete (for good). No upload, search, S3, preview.
+# Not bound in slice 1 (the module serves them, a frontend needs a folder picker or a file-manager gesture first): files.move. Bound: files.delete (for good) in the trash view only; the module asks the question (files.ask.delete) and allows it to a person only. No upload, search, S3, preview.
 # Open on the host: the block `breadcrumb` (contract: parts only, no form) and a drill-in by `files.list` on activate are described here as the module answers them; see CHECKLIST.md.
 # Nothing of an entry is kept in this package.
 schema = 4
@@ -69,6 +69,13 @@ elem = "menu:file.restore"
 kind = "command"
 source = 2
 command = "files.restore"
+on = "selected"
+
+[[menu.entries]]
+elem = "menu:file.delete"
+kind = "command"
+source = 2
+command = "files.delete"
 on = "selected"
 
 [[menu]]
@@ -238,6 +245,13 @@ at = "block:trash/main"
 trigger = "menu"
 source = 2
 command = "files.restore"
+
+[[action]]
+elem = "action:delete"
+at = "block:trash/main"
+trigger = "menu"
+source = 2
+command = "files.delete"
 
 [[view]]
 elem = "view:files"

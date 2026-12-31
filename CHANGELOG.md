@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+### English
+- The trash view binds `files.delete` (delete for good) as a menu entry and an action on the chosen entry, like restore; the question and the human-only rule come from the module (catalog 0.2.0: `question files.ask.delete`, `human_only`). Written with AI help (Claude Sonnet 5.5).
+
 ## 0.0.13
 
 ### English

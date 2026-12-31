@@ -9,7 +9,6 @@ What is left to complete THIS repo (English; public). Slice 1 is a window over t
 - [ ] 14.12. Texts: the `[[message]]` rows use program-local names (`files-*`); no shared common text set (`common.new` ...) exists (see fs-tasks CHECKLIST, text objects). Fold them when it exists.
 - [ ] 14.12. Icon names: the program sets none (the host takes them from the command); add the freedesktop names (`folder`, `folder-new`, `edit-delete`, `document-open`, `edit-undo` for restore) once the forms schema has a place for an icon name.
 - [ ] 14.12. Move to another folder (`files.move`) is served by the module but not bound: it needs a folder picker (the parameter is a folder id).
-- [ ] 14.12. Delete for good (`files.delete`, only for what is in the trash) is served but not bound; bind it in the trash view with a confirm once wanted.
 - [ ] 14.12. Not in slice 1, to be built in the module and lib first: upload and resumable uploads, search, sorting by type, S3 storage, rescan as a command, sensitive-file marks, sharing, previews, sidebar of pinned folders, grid face.
 - [ ] 14.12. Windows: the package job of the generated `windows.yml` runs in CI only; not tried by hand.
 
@@ -26,7 +25,6 @@ Prepared with the help of an AI assistant (Claude).
 - [ ] 21.12. Breadcrumb block has no form and no slot in the block contract · The host must draw it from the scope of the page; the host view exists on unreviewed branches of fs-kernel-components and is not in main; the starter still shows a notice. (started)
 - [ ] 21.12. Build deb, zip and setup.exe for the data package · Not built since the old code program (up to v0.0.11); the owner is fs-tool-release, which needs a noarch deb for kind data.
 - [ ] 21.12. Compare-and-swap replace command · The files module lacks `file.replace(expect)`, the compare-and-swap write (`StorageReplace`, step TV-M2); today `commit`, `publish` and `relocate` never replace
-- [ ] 21.12. Delete for good (files.delete, only for items in the trash) is served but not bound · Bind it in the trash view with a confirm once wanted.
 - [ ] 21.12. Export command for each module plus bulk export from the gallery · Each module offers an export in open formats, and the gallery can export many items as one job; the archive format is still undecided (open point F-N1)
 - [ ] 21.12. Files conversion: blueprint, forms description, zero handcode, release
 - [ ] 21.12. Files online only for shared files with rights · Files can be online only with rights and only for shared files, similar to S3 (ADR 0070)
