@@ -3,7 +3,7 @@
 ## Unreleased
 
 ### English
-- Changed (fsf wave; AI-assisted by Claude Sonnet 5.5): the frontend file takes the header fsf/1 (format, name, extends, title, style; no schema, kind, id or exec key; the engine default applies). The body is unchanged.
+- Changed (fsf wave + program file; AI-assisted by Claude Sonnet 5.5): the program file is `program.toml` (format fsp/1, hand-written: the program, the module ranges, the frontend); the frontend file takes the header fsf/1 (format, name, extends, title, style; the engine default applies). Removed, nothing reads them any more: `scaffold.toml`, `packaging/layout/`, `packaging/help.toml` (if present), the empty `catalog/settings.toml` (if present), `.github/workflows/windows.yml` (it ran the retired blueprint check) and `release.yml` (built from the removed scaffold; a new release workflow comes with `fs-ci package`, no tag before it). `check.yml` runs with the blueprint check off.
 - The trash view binds `files.delete` (delete for good) as a menu entry and an action on the chosen entry, like restore; the question and the human-only rule come from the module (catalog 0.2.0: `question files.ask.delete`, `human_only`). Written with AI help (Claude Sonnet 5.5).
 
 ## 0.0.13

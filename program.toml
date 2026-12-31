@@ -1,0 +1,21 @@
+format = "fsp/1"
+role = "program"
+
+# The program file of fs-files (format fsp/1, read by fs-format-fsp `parse_program`): the program, the modules it needs and its frontend(s).
+# Hand-written; it is the one file the installed program is read from: no layout file, no generator, no code in this repository.
+# Module ranges follow the 0.x rule (no minor jump). The engine each frontend opens in is named in the header of the frontend file, not here.
+
+[program]
+name = "files"
+version = "0.0.13"
+title = "files-manager-title"
+icon = "system-file-manager"
+
+[[module]]
+name = "files"
+requires = ">=0.2.0, <0.3.0"
+
+[[frontend]]
+name = "files-manager"
+description = "forms/files.toml"
+start = true
