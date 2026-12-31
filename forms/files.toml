@@ -6,11 +6,9 @@
 # Not bound in slice 1 (the module serves them, a frontend needs a folder picker or a file-manager gesture first): files.move. Bound: files.delete (for good) in the trash view only; the module asks the question (files.ask.delete) and allows it to a person only. No upload, search, S3, preview.
 # Open on the host: the block `breadcrumb` (contract: parts only, no form) and a drill-in by `files.list` on activate are described here as the module answers them; see CHECKLIST.md.
 # Nothing of an entry is kept in this package.
-schema = 4
-kind = "frontend"
-id = "files-manager"
+format = "fsf/1"
+name = "files-manager"
 extends = "net.freesynergy.Files"
-exec = "fs-forms-run"
 title = "files-manager-title"
 style = "default"
 
