@@ -41,4 +41,4 @@ What is left to complete THIS repo (English; public). Slice 1 is a window over t
 - [ ] Switch fs-files `file.tag` (`file_later.rs:35`) to the module tag with no own list, once the module tag exists.
 
 Prepared with the help of an AI assistant (Claude).
-- [ ] 01.01. Packaging/release: no release workflow and no windows gate now (the generated ones read the removed scaffold or ran the retired blueprint check): a release workflow comes with `fs-ci package` (the spec check wants program.toml as a plain file with the package's name and version); no tag before it exists. The legal-path gate for Windows comes with the data mode of the shared check.
+- [ ] 31.12. Packaging/release: no release workflow and no windows gate now (the generated ones read the removed scaffold or ran the retired blueprint check): a release workflow comes with `fs-ci package` (the spec check wants program.toml as a plain file with the package's name and version); no tag before it exists. The legal-path gate for Windows comes with the data mode of the shared check.
